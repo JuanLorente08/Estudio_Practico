@@ -1,3 +1,7 @@
+// Poner pocion que haga que el personaje se mueva sin hacer caso al codigo
+// Definir variable
+// Cuando pase por esa casrilla bucle for
+// Que
 import java.util.Random;
 import java.util.Scanner;
 
@@ -14,6 +18,7 @@ public class ActividadRepaso {
     static char MURO = 'M';
     static char VADER = 'V';
     static char POCIMA = 'P';
+    static char Pocima2 = '@';
 
     static void imprimir_Tablero(char[][] tableroYoda){
         for (int i = 0; i < MAX_FIL_YODA; i++) {
@@ -77,6 +82,14 @@ public class ActividadRepaso {
             tableroYoda[filaAl][colAl] = POCIMA;
         }
 
+        // Poscima con el efecto de volverse loco
+        for (int i = 0; i < 1; i++) {
+            do{
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while(tableroYoda[filaAl][colAl]!=LIBRE);
+            tableroYoda[filaAl][colAl] = Pocima2;
+        }
         imprimir_Tablero(tableroYoda);
 
         // EMPIEZA EL JUEGO !!!
@@ -131,6 +144,29 @@ public class ActividadRepaso {
                     tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
                 }else if(tableroYoda[filaOficialYoda][columnaOficialYoda] == fin){
                     ContadorFinal++;
+                } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == Pocima2) {
+                    // Que se repita durante 5 turnos
+                    System.out.println("El programa se ha vueto loco durante 5 turnos aprovechalo");
+                    for (int i = 0; i < 5; i++) {
+                        switch (mov){ // W, A, S o D
+                            case 'W':
+                                filaOficialYoda = filaOficialYoda + 1;
+                                break;
+                            case 'A':
+                                columnaOficialYoda = columnaOficialYoda + 1;
+                                break;
+                            case 'S':
+                                filaOficialYoda = filaOficialYoda - 1;
+                                break;
+                            case 'D':
+                                columnaOficialYoda = columnaOficialYoda + 1;
+                                columnaOficialYoda = columnaOficialYoda - 1;
+                                break;
+                            case 'I': // Especie de inventario
+                                System.out.println("Te quedan " + vidas + " vidas");
+                                break;
+                        }
+                    }
                 }
 
             }
