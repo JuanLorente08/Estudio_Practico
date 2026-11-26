@@ -20,6 +20,7 @@ public class ActividadRepaso {
     static char POCIMA = 'P';
     static char Pocima2 = '@';
 
+
     static void imprimir_Tablero(char[][] tableroYoda){
         for (int i = 0; i < MAX_FIL_YODA; i++) {
             for (int j = 0; j < MAX_COL_YODA; j++) {
@@ -97,7 +98,7 @@ public class ActividadRepaso {
         do {
             System.out.println("EMPIEZA EL JUEGO!!");
             System.out.println("Te mueves en WASD");
-            System.out.println("Dime una letra de movimiento !!");
+            System.out.print("Dime el movimiento");
             char mov = lector.next().charAt(0);
             int filaAnteriorYoda = filaOficialYoda;
             int colAnteriorYoda = columnaOficialYoda;
@@ -122,8 +123,7 @@ public class ActividadRepaso {
                             columnaOficialYoda < 0 ||
                             columnaOficialYoda > 9
             ){
-                System.out.println("EHHHHHHHH!!!!!!!!!!!!");
-                System.out.println("LÍMITE DE TABLERO!!!!!!");
+                System.out.println("Limite del tablero");
                 filaOficialYoda = filaAnteriorYoda;
                 columnaOficialYoda = colAnteriorYoda;
             }else{
