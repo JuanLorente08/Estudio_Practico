@@ -113,6 +113,19 @@ public class Prueba_Procedimientos {
                 System.out.println("LÍMITE DE TABLERO!!!!!!");
                 filaOficialYoda = filaAnteriorYoda;
                 columnaOficialYoda = colAnteriorYoda;
+                if(filaOficialCaballero < 0){
+                    filaOficialCaballero = fila - 1;
+                }
+                else if(filaOficialCaballero >= fila){
+                    filaOficialCaballero = 0;
+                }
+
+                if(columnaOficialCaballero < 0){
+                    columnaOficialCaballero = columna - 1;
+                }
+                else if(columnaOficialCaballero >= columna){
+                    columnaOficialCaballero = 0;
+                }
             }else{
                 if(tableroYoda[filaOficialYoda][columnaOficialYoda] == MURO){
                     System.out.println("NO PUEDES PASAR!!!!!");
